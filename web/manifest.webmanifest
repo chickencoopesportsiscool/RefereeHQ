@@ -1,0 +1,1 @@
+{ "name": "RefereeHQ", "short_name": "RefereeHQ", "start_url": "/", "display": "standalone", "background_color": "#f5f7fb", "theme_color": "#0b1530", "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }] }

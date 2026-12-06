@@ -1,0 +1,25 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: refereehq
+      POSTGRES_PASSWORD: refereehq
+      POSTGRES_DB: refereehq
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U refereehq"]
+      interval: 5s
+      retries: 20
+  app:
+    build: .
+    depends_on: { db: { condition: service_healthy } }
+    ports: ["3000:3000"]
+    environment:
+      DATABASE_URL: postgres://refereehq:refereehq@db:5432/refereehq
+      PUBLIC_URL: http://localhost:3000
+      # Demo convenience: allow the documented dev logins over plain HTTP on localhost.
+      NODE_ENV: development
+      COOKIE_SECURE: "false"
+      APP_SECRET: change-me-to-a-long-random-string-of-32+chars
+volumes:
+  pgdata:
